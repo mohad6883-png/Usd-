@@ -1,34 +1,67 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent" android:layout_height="match_parent"
-    android:background="#F4F7F6" android:fillViewport="true">
+    android:background="#F3F7F5" android:fillViewport="true">
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:orientation="vertical" android:padding="20dp" android:layoutDirection="rtl">
+        android:orientation="vertical" android:padding="18dp" android:layoutDirection="rtl">
         <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
             android:text="تداول حلال" android:textColor="#0B3027" android:textSize="28sp" android:textStyle="bold" />
         <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:text="منصة تجريبية لإدارة المحفظة ومتابعة الأسواق" android:textColor="#60736D" android:textSize="14sp" android:layout_marginTop="4dp" />
+            android:text="محاكي تداول فوري — نسخة تجريبية" android:textColor="#60736D" android:textSize="14sp" android:layout_marginTop="4dp" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="تنبيه: جميع الأرصدة والأسعار والصفقات تجريبية وليست أموالاً حقيقية." android:textColor="#744D00"
+            android:textSize="13sp" android:padding="12dp" android:background="#FFF1C9" android:layout_marginTop="16dp" />
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:orientation="vertical" android:padding="20dp" android:layout_marginTop="22dp"
-            android:background="#0B3027">
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="رصيد المحفظة التجريبي" android:textColor="#C7DED6" android:textSize="14sp" />
+            android:orientation="vertical" android:padding="20dp" android:layout_marginTop="16dp" android:background="#0B3027">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="الرصيد التجريبي المتاح" android:textColor="#C7DED6" android:textSize="14sp" />
             <TextView android:id="@+id/balance" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:text="0.00 JOD" android:textColor="#FFFFFF" android:textSize="32sp" android:textStyle="bold" android:layout_marginTop="8dp" />
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="وضع تجريبي — لا توجد أموال حقيقية" android:textColor="#F7D98B" android:textSize="12sp" android:layout_marginTop="8dp" />
+                android:text="10,000.00 JOD" android:textColor="#FFFFFF" android:textSize="30sp" android:textStyle="bold" android:layout_marginTop="8dp" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="رصيد افتراضي للاختبار فقط" android:textColor="#F7D98B" android:textSize="12sp" android:layout_marginTop="8dp" />
         </LinearLayout>
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="السوق" android:textColor="#0B3027" android:textSize="20sp" android:textStyle="bold" android:layout_marginTop="24dp" />
-        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:padding="14dp" android:background="#FFFFFF" android:layout_marginTop="10dp">
-            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Bitcoin · BTC" android:textColor="#183A31" android:textStyle="bold" />
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="متابعة السعر" android:textColor="#168765" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="السوق الفوري التجريبي"
+            android:textColor="#0B3027" android:textSize="20sp" android:textStyle="bold" android:layout_marginTop="22dp" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"
+            android:padding="14dp" android:background="#FFFFFF" android:layout_marginTop="10dp">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Bitcoin · BTC"
+                android:textColor="#183A31" android:textSize="17sp" android:textStyle="bold" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="سعر توضيحي: 68,000 USD"
+                android:textColor="#60736D" android:textSize="13sp" android:layout_marginTop="4dp" />
+            <TextView android:id="@+id/btcHolding" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="0.000000 BTC" android:textColor="#168765" android:textStyle="bold" android:layout_marginTop="6dp" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="8dp">
+                <Button android:id="@+id/btcBuy" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="شراء تجريبي" />
+                <Button android:id="@+id/btcSell" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="بيع تجريبي" android:layout_marginStart="8dp" />
+            </LinearLayout>
         </LinearLayout>
-        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:padding="14dp" android:background="#FFFFFF" android:layout_marginTop="8dp">
-            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Ethereum · ETH" android:textColor="#183A31" android:textStyle="bold" />
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="متابعة السعر" android:textColor="#168765" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"
+            android:padding="14dp" android:background="#FFFFFF" android:layout_marginTop="8dp">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Ethereum · ETH"
+                android:textColor="#183A31" android:textSize="17sp" android:textStyle="bold" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="سعر توضيحي: 2,400 USD"
+                android:textColor="#60736D" android:textSize="13sp" android:layout_marginTop="4dp" />
+            <TextView android:id="@+id/ethHolding" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="0.000000 ETH" android:textColor="#168765" android:textStyle="bold" android:layout_marginTop="6dp" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="8dp">
+                <Button android:id="@+id/ethBuy" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="شراء تجريبي" />
+                <Button android:id="@+id/ethSell" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="بيع تجريبي" android:layout_marginStart="8dp" />
+            </LinearLayout>
         </LinearLayout>
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="المحفظة والإيداع" android:textColor="#0B3027" android:textSize="20sp" android:textStyle="bold" android:layout_marginTop="24dp" />
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="وسائل الدفع المخطط دعمها: كليك، أورنج موني، زين كاش، دينارك. ستظهر كطلبات إيداع بعد ربط مزودي الدفع والتحقق منهم." android:textColor="#536760" android:textSize="14sp" android:padding="14dp" android:background="#FFFFFF" android:layout_marginTop="10dp" />
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="اسم كليك المستعار: MD1151995" android:textColor="#183A31" android:textStyle="bold" android:padding="14dp" android:background="#FFFFFF" android:layout_marginTop="8dp" />
-        <Button android:id="@+id/depositButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="طلب إيداع تجريبي" android:layout_marginTop="16dp" />
-        <Button android:id="@+id/tradeButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="تجربة عملية شراء / بيع" android:layout_marginTop="8dp" />
-        <TextView android:id="@+id/status" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="هذه نسخة أولية للواجهة فقط." android:textColor="#60736D" android:textSize="13sp" android:gravity="center" android:padding="18dp" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="المحفظة"
+            android:textColor="#0B3027" android:textSize="20sp" android:textStyle="bold" android:layout_marginTop="22dp" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="وسائل الدفع (CliQ وOrange Money وZain Cash) غير مربوطة. لا تحوّل أموالاً إلى أي حساب بناءً على هذه النسخة."
+            android:textColor="#536760" android:textSize="14sp" android:padding="14dp" android:background="#FFFFFF" android:layout_marginTop="8dp" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="8dp">
+            <Button android:id="@+id/depositButton" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="الإيداع (غير متاح)" />
+            <Button android:id="@+id/withdrawButton" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="السحب (غير متاح)" android:layout_marginStart="8dp" />
+        </LinearLayout>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="آخر عملية"
+            android:textColor="#0B3027" android:textSize="18sp" android:textStyle="bold" android:layout_marginTop="20dp" />
+        <TextView android:id="@+id/history" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="لا توجد عمليات بعد" android:textColor="#536760" android:textSize="14sp" android:padding="14dp" android:background="#FFFFFF" android:layout_marginTop="8dp" />
+        <TextView android:id="@+id/status" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="وضع المحاكاة مفعّل" android:textColor="#60736D" android:textSize="12sp" android:gravity="center"
+            android:padding="18dp" />
     </LinearLayout>
 </ScrollView>
